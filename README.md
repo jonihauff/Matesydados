@@ -57,6 +57,7 @@ Tambien podes abrir directamente la carpeta con VSC u otro editor de código.
 - [Análisis TP 4-5](docs/08-analisis-tp4-5.md)
 - [Análisis TP 8](docs/09-analisis-TP8.md)
 - [Análisis TP9 — caminos mínimos](docs/10-analisis-TP9.md)
+- [Presentación pptx para Demo Day](docs/Presentación.pptx)
 
 ## Generación de datasets
 
@@ -68,6 +69,8 @@ Los datasets JSON se generan a partir de un CSV basado en datos de BoardGameGeek
 ```bash
 python datos/generar_datasets.py
 ```
+Nota: El dataset original se encuentra en idioma inglés. Para fines academicos se opto por traducir los datasets obtenidos al español.  
+
 
 ## Estado del proyecto
 | Entrega |   Estado   |
@@ -82,4 +85,4 @@ python datos/generar_datasets.py
 | TP7     | Completado |
 | TP8     | Completado |
 | TP9     | Completado |
-| TP10    |  Pendiente |
+| DemoDay | Completado |

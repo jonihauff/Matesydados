@@ -95,12 +95,11 @@ Se corre el riesgo de degeneracion del arbol BST, se planea mejorar a un árbol 
 - El catálogo debe indicar los grupos y las categorías de cada grupo.
 
 #### Retrospectiva
-Se integró el AVL al catálogo y se comprobó desde la terminal la búsqueda de juegos existentes e inexistentes. Se comprobó la diferencia de altura entre el BST y el AVL con diez claves ordenadas.
-El árbol general se integró a la busqueda por categorías. La selección numérica facilita la búsqueda y evita errores al escribir los nombres. La prueba confirmó que el árbol contiene las 80 categorías organizadas en nueve grupos.
+Se integró el AVL al catálogo y se comprobó desde la terminal la búsqueda de juegos existentes e inexistentes. Se comprobó la diferencia de altura entre el BST y el AVL con diez claves ordenadas.  
+El árbol general se integró a la busqueda por categorías. La selección numérica facilita la búsqueda y evita errores al escribir los nombres. La prueba confirmó que el árbol contiene las 80 categorías organizadas en nueve grupos.  
 Fue dificil organizar las 80 categorías en grupos que fueran representativos y tuvieran tamaños equilibrados. También se preparó un dataset con las categorías traducidas y se quitaron los registros que no tenían categoría.
 
 ### TP-6 y TP-7:
-
 #### Objetivos
 - Implementar manualmente un MaxHeap para obtener los juegos con mayor rating.
 - Integrar el Top 10 al catálogo y a la terminal.
@@ -123,6 +122,63 @@ Fue dificil organizar las 80 categorías en grupos que fueran representativos y 
 - El grafo debe construirse después de cargar todos los juegos.
 
 #### Retrospectiva
-Que salió bien:
-Se integró el MaxHeap al catálogo y a la terminal para consultar el Top 10 por rating. También se definió el grafo como una representación de las relaciones entre juegos a partir de categorías y mecánicas compartidas.
+Se integró el MaxHeap al catálogo y a la terminal para consultar el Top 10 por rating. También se definió el grafo como una representación de las relaciones entre juegos a partir de categorías y mecánicas compartidas.  
 Se trabajo con el dataset para traducir y corregir mecánicas para los siguientes TPS.
+
+
+### TP-8:
+#### Objetivos
+- Implementar BFS y DFS sobre el grafo de juegos relacionados.
+- Integrar ambos recorridos a la terminal como demostraciones.
+- Analizar sus diferencias y complejidad.
+
+#### Historias de usuario
+- Como usuario, quiero explorar los juegos alcanzables desde uno elegido usando BFS.
+- Como usuario, quiero explorar las conexiones desde un juego usando DFS.
+
+NOTA:  
+En el proyecto actual no es posible incorporar BFS como respuesta genuinamente útil a una demanda del usuario. Debido a la gran cantidad de juegos que comparten al menos una categoria o mecanica con otro juego determinado y a que estas representan las aristas, una recomendacion de juegos vecinos inmediatos por medio de un BFS genera una salida muy extensa. Adicionalmente al ser un grafo ponderado con pesos variables tampoco resuelve mínimo camino.  
+Se incorpora como función demostración a fin de cumplir con el TP correspondiente.  
+En el proyecto actual tampoco es posible incorporar DFS como respuesta genuinamente útil a una demanda del usuario. Los ciclos dentro del grafo no se consideran de utilidad real para la consulta del usuario.  
+Se incorpora como función demostración a fin de cumplir con el TP correspondiente.  
+Al ser un grafo conexo ambos recorridos devuelven la totalidad del catalogo de juegos pero con un orden diferente. Una salida tan extensa tampoco representa una informacion de utilidad para un usuario que consulte por un juego puntual.
+
+
+#### Criterios de aceptación
+- BFS debe visitar primero los vecinos directos y continuar por niveles.
+- DFS debe explorar en profundidad los vértices alcanzables.
+- El catálogo debe traducir el nombre ingresado al vértice y devolver los juegos recorridos.
+- La terminal debe ofrecer BFS en la opción 6 y DFS en la opción 7.
+- La documentación debe describir los recorridos y su complejidad O(V + E).
+
+#### Retrospectiva
+Se implementaron BFS y DFS iterativo y se conectaron con el grafo, el catálogo y la terminal. Se documentó que ambos recorridos visitan los juegos alcanzables y no consideran los pesos de las aristas.
+No fue posible incorporar los recorridos como respuestas a una demanda del usuario que resultara órganica dentro del proyecto actual.
+
+Qué se puede mejorar:
+En el dataset actual, la red puede conectar muchos juegos y las demostraciones pueden producir una salida extensa.
+
+### TP-9:
+#### Objetivos
+- Implementar Dijkstra para encontrar el camino de menor costo entre dos juegos.
+- Integrar la ruta y su costo a la terminal.
+- Definir e informar el significado del costo usado en el dominio.
+
+#### Historias de usuario
+- Como usuario, quiero ingresar dos juegos y ver la secuencia que los conecta con el menor costo acumulado.
+
+Nota:  
+Dentro del proyecto actual, el camino mínimo entre dos juegos devuelve el o los juegos con mas categorias y mecanicas compartidas que unen a los dos juegos ingresados. No es considerado como una función de utilidad real dentro del proyecto actual ya que una recomendacion que requiera ingresar un solo juego y evalue a vecinos directos por peso resulta mas óptimo.  
+Se incorpora como función demostración a fin de cumplir con el TP correspondiente.
+
+#### Criterios de aceptación
+- El algoritmo debe usar los pesos positivos del grafo.
+- El catálogo debe convertir los nombres ingresados en vértices y traducir la ruta obtenida a juegos.
+- La terminal debe mostrar la ruta y el costo total en la opción 8.
+- La prueba controlada debe obtener la ruta [0, 2, 3] y costo 1.5.
+- La documentación debe explicar el costo y la complejidad de Dijkstra.
+
+#### Retrospectiva
+Se integró Dijkstra con el grafo ponderado y el catálogo. El test obtuvo la ruta y el costo esperados. Se definió el costo como la suma de los pesos de las aristas, donde cada peso es inversamente proporcional a la cantidad de categorias y mecánicas compartidas.
+Dentro del proyecto actual el camino mínimo no fue incorporado como una funcion que responda a una solicitud del usuario. La recomendación por similitud entre dos juegos fue resuelta en la función 5, por medio de una consulta directa a la función "vecinos" del grafo y se otorga prioridad por peso, rating y orden alfabético respectivamente.
+
